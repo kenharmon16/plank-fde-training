@@ -12,7 +12,7 @@ afterEach(() => {
 
 async function getHealth() {
   const { GET } = await import("./route");
-  return GET(new Request("http://localhost/api/health"));
+  return GET();
 }
 
 test("reports OK as JSON with the short commit SHA", async () => {
