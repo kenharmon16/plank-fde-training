@@ -5,16 +5,32 @@ import Home from "./page";
 
 afterEach(cleanup);
 
-test("shows the page heading", () => {
+test("introduces WorkBot under a header", () => {
   render(<Home />);
 
-  const heading = screen.getByRole("heading", { level: 1 });
-  expect(heading.textContent).toContain("To get started");
+  expect(screen.getByRole("banner")).toBeDefined();
+  expect(
+    screen.getByRole("heading", { level: 1, name: "WorkBot" }),
+  ).toBeDefined();
+  expect(
+    screen.getByText(/AI assistant and workflow engine for operations/),
+  ).toBeDefined();
 });
 
-test("links to the documentation", () => {
+test.each([
+  ["Open settings", "/settings"],
+  ["Check health", "/api/health"],
+])("%s links to %s", (name, href) => {
   render(<Home />);
 
-  const link = screen.getByRole("link", { name: "Documentation" });
-  expect(link.getAttribute("href")).toContain("https://nextjs.org/docs");
+  expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(href);
+});
+
+test("outlines the health check button", () => {
+  render(<Home />);
+
+  // Both classes together would leave the border invisible.
+  const { classList } = screen.getByRole("link", { name: "Check health" });
+  expect(classList.contains("border-border")).toBe(true);
+  expect(classList.contains("border-transparent")).toBe(false);
 });
