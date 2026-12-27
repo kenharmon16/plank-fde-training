@@ -15,6 +15,8 @@ import { getEnvironment } from "./_lib/environment";
 export const metadata: Metadata = {
   title: "Settings | WorkBot",
   description: "The environment and commit WorkBot is running from",
+  // Keep /settings out of robots.txt, or crawlers never see this tag.
+  robots: { index: false },
 };
 
 export default function SettingsPage() {

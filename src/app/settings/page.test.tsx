@@ -43,3 +43,9 @@ test("shows Local and no commit when neither variable is set", async () => {
   expect(valueFor("Environment")).toBe("Local");
   expect(valueFor("Commit")).toBe("Unavailable");
 });
+
+test("asks search engines not to index the page", async () => {
+  const { metadata } = await import("./page");
+
+  expect(metadata.robots).toEqual({ index: false });
+});

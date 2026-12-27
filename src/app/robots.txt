@@ -1,0 +1,15 @@
+# Crawlers choose whether to follow this file. It is not access control.
+
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+# Bots and controls that collect content for AI training.
+User-Agent: GPTBot
+User-Agent: ClaudeBot
+User-Agent: Google-Extended
+User-Agent: Applebot-Extended
+User-Agent: meta-externalagent
+User-Agent: Amazonbot
+User-Agent: CCBot
+Disallow: /
