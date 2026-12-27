@@ -22,5 +22,5 @@ test("links back to the home page", () => {
 });
 
 test("names the problem in the tab title", () => {
-  expect(metadata.title).toBe("Page not found | WorkBot");
+  expect(metadata.title).toEqual({ absolute: "Page not found | WorkBot" });
 });

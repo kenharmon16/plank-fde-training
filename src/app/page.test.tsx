@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 
-import Home from "./page";
+import Home, { metadata } from "./page";
 
 afterEach(cleanup);
 
@@ -33,4 +33,11 @@ test("outlines the health check button", () => {
   const { classList } = screen.getByRole("link", { name: "Check health" });
   expect(classList.contains("border-border")).toBe(true);
   expect(classList.contains("border-transparent")).toBe(false);
+});
+
+test("has a descriptive title and is its own canonical page", () => {
+  expect(metadata.title).toEqual({
+    absolute: "WorkBot | AI assistant and workflow engine",
+  });
+  expect(metadata.alternates?.canonical).toBe("/");
 });

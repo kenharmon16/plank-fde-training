@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test, vi } from "vitest";
 
-import RootLayout from "./layout";
+import RootLayout, { metadata } from "./layout";
 
 vi.mock("next/font/google", () => ({
   Geist: () => ({ variable: "geist-sans" }),
@@ -20,4 +20,16 @@ test("renders the page inside an English document with both fonts", () => {
   expect(page.documentElement.classList.contains("geist-sans")).toBe(true);
   expect(page.documentElement.classList.contains("geist-mono")).toBe(true);
   expect(page.body.textContent).toBe("Page content");
+});
+
+test("adds the product name to page titles and link previews", () => {
+  expect(metadata.title).toEqual({
+    default: "WorkBot",
+    template: "%s | WorkBot",
+  });
+  expect(metadata.openGraph).toMatchObject({ siteName: "WorkBot" });
+});
+
+test("leaves the canonical URL to each page", () => {
+  expect(metadata.alternates).toBeUndefined();
 });

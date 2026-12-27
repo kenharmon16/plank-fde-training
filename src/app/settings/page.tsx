@@ -13,7 +13,7 @@ import { EnvironmentBadge } from "./_components/environment-badge";
 import { getEnvironment } from "./_lib/environment";
 
 export const metadata: Metadata = {
-  title: "Settings | WorkBot",
+  title: "Settings",
   description: "The environment and commit WorkBot is running from",
   // Keep /settings out of robots.txt, or crawlers never see this tag.
   robots: { index: false },
