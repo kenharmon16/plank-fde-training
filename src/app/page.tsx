@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import { LandingHeader } from "./_components/landing-header";
+
+export const metadata: Metadata = {
+  // The layout's title template skips pages beside it.
+  title: { absolute: "WorkBot | AI assistant and workflow engine" },
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

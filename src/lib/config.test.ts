@@ -45,3 +45,20 @@ describe("getShortCommitSha", () => {
     expect(getShortCommitSha()).toBe(expected);
   });
 });
+
+describe("getSiteUrl", () => {
+  test.each([
+    [
+      "uses the production domain over HTTPS",
+      "acme.test",
+      "https://acme.test/",
+    ],
+    ["falls back to localhost", undefined, "http://localhost:3000/"],
+  ])("%s", async (_name, domain, expected) => {
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", domain);
+
+    const { getSiteUrl } = await import("./config");
+
+    expect(getSiteUrl().href).toBe(expected);
+  });
+});
