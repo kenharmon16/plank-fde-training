@@ -55,6 +55,21 @@ All application code lives under `src/`, with routes in `src/app/`.
 - Move a component or utility to `src/components/` or `src/lib/` only once a second page needs it.
 - Use Server Components by default. Add `"use client"` only for state, effects, event handlers or browser APIs, and keep it on the smallest component that needs it.
 
+## Page metadata
+
+- Every page exports `metadata`, or `generateMetadata` when it depends on data. Never write `<title>` or `<meta>` tags by hand.
+- Give each page its own title and a one-sentence description of what is on it.
+- Write only the page's name as the title, such as `title: "Invoices"`. The root layout adds `| WorkBot`. Files directly in `src/app/` don't get the suffix, so they use `title: { absolute: "..." }`.
+- Decide whether each page belongs in search:
+  - Public pages set their own path in `alternates.canonical`. Never set a canonical in a layout, because every page under it inherits it.
+  - Internal, admin and customer-specific pages set `robots: { index: false }`. Don't also block them in `robots.txt`, or crawlers never see the tag.
+- `noindex` and `robots.txt` don't protect a page. Check permissions on the server.
+- Never put personal or customer data in metadata. It appears in link previews and search results.
+- Don't set `openGraph` on a page unless it needs different values. It replaces all the layout's `openGraph` fields.
+- Build absolute URLs from `getSiteUrl()` in `src/lib/config.ts`. Never hardcode the domain.
+- Use one `<h1>` per page that matches what the title promises.
+- Test each page's title, and its canonical or `noindex` setting.
+
 ## Testing
 
 - Every push keeps unit test coverage at 80% or higher for all added code. This is checked per file for lines, branches, functions and statements.
