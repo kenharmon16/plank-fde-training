@@ -8,7 +8,7 @@ vi.mock("next/font/google", () => ({
   Geist_Mono: () => ({ variable: "geist-mono" }),
 }));
 
-test("renders the page inside an English document with both fonts", () => {
+test("renders the page, then the footer, in an English document with both fonts", () => {
   const html = renderToStaticMarkup(
     <RootLayout params={Promise.resolve({})}>
       <p>Page content</p>
@@ -19,7 +19,9 @@ test("renders the page inside an English document with both fonts", () => {
   expect(page.documentElement.lang).toBe("en");
   expect(page.documentElement.classList.contains("geist-sans")).toBe(true);
   expect(page.documentElement.classList.contains("geist-mono")).toBe(true);
-  expect(page.body.textContent).toBe("Page content");
+  const [content, footer] = page.body.children;
+  expect(content.textContent).toBe("Page content");
+  expect(footer.tagName).toBe("FOOTER");
 });
 
 test("adds the product name to page titles and link previews", () => {
