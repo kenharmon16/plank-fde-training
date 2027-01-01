@@ -9,6 +9,7 @@ Work out the name and location first:
 
 - **Name:** ignore any file extension in the request. Use kebab-case for the file and PascalCase for the component. For example, `side-bar`, `SideBar` and `side-bar.ts` all mean `SideBar` in `side-bar.tsx`.
 - **Location:** if the request names a page, use that page's `_components/` folder. Otherwise, use `src/components/`.
+- **Existing components:** if the component or its test already exists there, don't replace it. Ask the user whether to extend it or use another name.
 
 Then follow these steps:
 

@@ -8,7 +8,7 @@ Create a new Next.js API route from this request: $ARGUMENTS
 Work out the name and location first:
 
 - **Location:** the path in the request goes under `src/app/api/`. For example, `test/request` means `src/app/api/test/request/route.ts`, served at `/api/test/request`.
-- **Existing routes:** if `route.ts` already exists there, add the new method to it and keep the existing methods and tests.
+- **Existing routes:** if `route.ts` already exists there, add the new method to it and keep the existing methods and tests. If `_lib/types.ts` already exists, add to it and keep the existing types and schemas.
 
 Then follow these steps:
 
